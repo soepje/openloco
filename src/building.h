@@ -30,10 +30,10 @@ public:
 
     explicit Building(uint32_t asset_id);
 
-    virtual Entity* AddMinifig(int32_t resource_id);
-    virtual void UnkTileEntity1();
-    virtual bool UnkTileEntity2();
-    virtual void UpdateClosedFrameset() { /* TODO selects the closed frameset when time outside shifts */  };
+    virtual Entity* AddMinifig(int32_t resource_id); // 3c
+    virtual void UnkTileEntity1(); // 40
+    virtual bool UnkTileEntity2(); // 44
+    virtual void UpdateClosedFrameset() { /* TODO selects the closed frameset when time outside shifts */  }; // 48
 
     bool GetRoamingDestination(Rect& dest);
     Point* GetEntryExit(Point* point, uint32_t direction);

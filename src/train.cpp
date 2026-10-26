@@ -508,7 +508,7 @@ bool Train::SetStartingTrack(Track* track, bool keep_orientation) {
           bogie_back->depot_state = 5;
         }
 
-        if (track_asset->track_type == TUNNEL_LEFT || track_asset->track_type == DEPOT_LEFT) {
+        if (track_asset->track_type == TrackAssetType::TUNNEL_LEFT || track_asset->track_type == TrackAssetType::DEPOT_LEFT) {
             if (!keep_orientation) {
                 car->rotation = direction == 0 ? 64 : 0;
             }
@@ -517,7 +517,7 @@ bool Train::SetStartingTrack(Track* track, bool keep_orientation) {
             bogie_front->point = track_asset->num_points - 1;
             bogie_back->direction = 0;
             bogie_back->point = track_asset->num_points - 1;
-        } else if (track_asset->track_type == TUNNEL_RIGHT || track_asset->track_type == DEPOT_RIGHT) {
+        } else if (track_asset->track_type == TrackAssetType::TUNNEL_RIGHT || track_asset->track_type == TrackAssetType::DEPOT_RIGHT) {
             if (!keep_orientation) {
                 car->rotation = direction == 0 ? 0 : 64;
             }
@@ -526,7 +526,7 @@ bool Train::SetStartingTrack(Track* track, bool keep_orientation) {
             bogie_front->point = 1;
             bogie_back->direction = 1;
             bogie_back->point = 1;
-        } else if (track_asset->track_type == TUNNEL_TOP || track_asset->track_type == DEPOT_TOP) {
+        } else if (track_asset->track_type == TrackAssetType::TUNNEL_TOP || track_asset->track_type == TrackAssetType::DEPOT_TOP) {
             if (!keep_orientation) {
                 car->rotation = direction == 0 ? 32 : 96;
             }
@@ -535,7 +535,7 @@ bool Train::SetStartingTrack(Track* track, bool keep_orientation) {
             bogie_front->point = 1;
             bogie_back->direction = 1;
             bogie_back->point = 1;
-        } else if (track_asset->track_type == TUNNEL_BOTTOM || track_asset->track_type == DEPOT_BOTTOM) {
+        } else if (track_asset->track_type == TrackAssetType::TUNNEL_BOTTOM || track_asset->track_type == TrackAssetType::DEPOT_BOTTOM) {
             if (!keep_orientation) {
                 car->rotation = direction == 0 ? 96 : 32;
             }
@@ -565,32 +565,32 @@ bool Train::SetStartingTrack(Track* track, bool keep_orientation) {
         for (size_t i = 0; i <= last_car; i++) {
             TrainCar* car = cars[i];
             switch (track_asset->track_type) {
-            case TUNNEL_LEFT:
-            case DEPOT_LEFT:
+            case TrackAssetType::TUNNEL_LEFT:
+            case TrackAssetType::DEPOT_LEFT:
                 car->bogie_front->x = i == 0 ?
                     forward_bogie->x - 12 : cars[0]->bogie_front->x - j;
                 car->bogie_front->y = forward_bogie->y;
                 car->bogie_back->x = car->bogie_front->x - 22;
                 car->bogie_back->y = forward_bogie->y;
                 break;
-            case TUNNEL_RIGHT:
-            case DEPOT_RIGHT:
+            case TrackAssetType::TUNNEL_RIGHT:
+            case TrackAssetType::DEPOT_RIGHT:
                 car->bogie_front->x = i == 0 ?
                     forward_bogie->x + 12 : cars[0]->bogie_front->x + j;
                 car->bogie_front->y = forward_bogie->y;
                 car->bogie_back->x = car->bogie_front->x + 22;
                 car->bogie_back->y = forward_bogie->y;
                 break;
-            case TUNNEL_TOP:
-            case DEPOT_TOP:
+            case TrackAssetType::TUNNEL_TOP:
+            case TrackAssetType::DEPOT_TOP:
                 car->bogie_front->y = i == 0 ?
                     forward_bogie->y - 12 : cars[0]->bogie_front->y - j;
                 car->bogie_front->x = forward_bogie->x;
                 car->bogie_back->x = forward_bogie->x;
                 car->bogie_back->y = car->bogie_front->y - 22;
                 break;
-            case TUNNEL_BOTTOM:
-            case DEPOT_BOTTOM:
+            case TrackAssetType::TUNNEL_BOTTOM:
+            case TrackAssetType::DEPOT_BOTTOM:
                 car->bogie_front->y = i == 0 ?
                     forward_bogie->y + 12 : cars[0]->bogie_front->y + j;
                 car->bogie_front->x = forward_bogie->x;
@@ -609,32 +609,32 @@ bool Train::SetStartingTrack(Track* track, bool keep_orientation) {
         for (size_t i = last_car; i >= 0; i--) {
             TrainCar* car = cars[i];
             switch (track_asset->track_type) {
-            case TUNNEL_LEFT:
-            case DEPOT_LEFT:
+            case TrackAssetType::TUNNEL_LEFT:
+            case TrackAssetType::DEPOT_LEFT:
                 car->bogie_back->x = i == last_car ?
                     forward_bogie->x - 12 : cars[last_car]->bogie_back->x - j;
                 car->bogie_back->y = forward_bogie->y;
                 car->bogie_front->x = car->bogie_back->x - 22;
                 car->bogie_front->y = forward_bogie->y;
                 break;
-            case TUNNEL_RIGHT:
-            case DEPOT_RIGHT:
+            case TrackAssetType::TUNNEL_RIGHT:
+            case TrackAssetType::DEPOT_RIGHT:
                 car->bogie_back->x = i == last_car ?
                     forward_bogie->x + 12 : cars[last_car]->bogie_back->x + j;
                 car->bogie_back->y = forward_bogie->y;
                 car->bogie_front->x = car->bogie_back->x + 22;
                 car->bogie_front->y = forward_bogie->y;
                 break;
-            case TUNNEL_TOP:
-            case DEPOT_TOP:
+            case TrackAssetType::TUNNEL_TOP:
+            case TrackAssetType::DEPOT_TOP:
                 car->bogie_back->y = i == last_car ?
                     forward_bogie->y - 12 : cars[last_car]->bogie_back->y - j;
                 car->bogie_back->x = forward_bogie->x;
                 car->bogie_front->x = forward_bogie->x;
                 car->bogie_front->y = car->bogie_back->y - 22;
                 break;
-            case TUNNEL_BOTTOM:
-            case DEPOT_BOTTOM:
+            case TrackAssetType::TUNNEL_BOTTOM:
+            case TrackAssetType::DEPOT_BOTTOM:
                 car->bogie_back->y = i == last_car ?
                     forward_bogie->y + 12 : cars[last_car]->bogie_back->y + j;
                 car->bogie_back->x = forward_bogie->x;

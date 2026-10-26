@@ -209,22 +209,22 @@ bool TrainCar::UpdateDepotEnterVisibility(Train* train) {
 
     if (forward_bogie->depot_state == 1) {
         switch (track_asset->track_type) {
-        case DEPOT_LEFT:
+        case TrackAssetType::DEPOT_LEFT:
             if (view.right < (track->tile.x + track_asset->bitmap_occupancy_x - 1) * 16) {
                 depot_state = 2;
             }
             break;
-        case DEPOT_RIGHT:
+        case TrackAssetType::DEPOT_RIGHT:
             if (view.left > (track->tile.x + 1) * 16) {
                 depot_state = 2;
             }
             break;
-        case DEPOT_TOP:
+        case TrackAssetType::DEPOT_TOP:
             if (view.bottom < (track->tile.x + track_asset->bitmap_occupancy_y - 2) * 16) {
                 depot_state = 2;
             }
             break;
-        case DEPOT_BOTTOM:
+        case TrackAssetType::DEPOT_BOTTOM:
             if (view.top > (track->tile.y + 1) * 16) {
                 depot_state = 2;
             }
@@ -247,25 +247,25 @@ bool TrainCar::UpdateDepotExitVisibility(Train* train) {
     TrackAsset* track_asset = dynamic_cast<TrackAsset*>(track->asset);
 
     switch (track_asset->track_type) {
-    case DEPOT_LEFT:
+    case TrackAssetType::DEPOT_LEFT:
         if (view.right >= (track->tile.x + track_asset->bitmap_occupancy_x - 1) * 16) {
             depot_state = 4;
             SetVisible(true);
         }
         break;
-    case DEPOT_RIGHT:
+    case TrackAssetType::DEPOT_RIGHT:
         if (view.left < (track->tile.x + 1) * 16) {
             depot_state = 4;
             SetVisible(true);
         }
         break;
-    case DEPOT_TOP:
+    case TrackAssetType::DEPOT_TOP:
         if (view.bottom > (track->tile.y + track_asset->bitmap_occupancy_y - 2) * 16) {
             depot_state = 4;
             SetVisible(true);
         }
         break;
-    case DEPOT_BOTTOM:
+    case TrackAssetType::DEPOT_BOTTOM:
         if (view.top < (track->tile.y + 1) * 16) {
             depot_state = 4;
             SetVisible(true);

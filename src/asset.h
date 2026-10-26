@@ -147,7 +147,7 @@ public:
     static bool ParseSequence(std::istream&, Sequence&);
 };
 
-enum TrackAssetType {
+enum class TrackAssetType {
     TUNNEL_LEFT = 1,
     TUNNEL_RIGHT = 2,
     TUNNEL_TOP = 3,

@@ -471,15 +471,15 @@ TrackAsset::TrackAsset(uint32_t id, const std::string& name_) : TileAsset(id, ""
 }
 
 bool TrackAsset::IsDepot() {
-    return track_type == DEPOT_LEFT || track_type == DEPOT_TOP || track_type == DEPOT_BOTTOM || track_type == DEPOT_RIGHT;
+    return track_type == TrackAssetType::DEPOT_LEFT || track_type == TrackAssetType::DEPOT_TOP || track_type == TrackAssetType::DEPOT_BOTTOM || track_type == TrackAssetType::DEPOT_RIGHT;
 }
 
 bool TrackAsset::IsTunnel() {
-    return track_type == TUNNEL_LEFT || track_type == TUNNEL_TOP || track_type == TUNNEL_BOTTOM || track_type == TUNNEL_RIGHT;
+    return track_type == TrackAssetType::TUNNEL_LEFT || track_type == TrackAssetType::TUNNEL_TOP || track_type == TrackAssetType::TUNNEL_BOTTOM || track_type == TrackAssetType::TUNNEL_RIGHT;
 }
 
 bool TrackAsset::IsStation() {
-    return track_type == STATION_H || track_type == STATION_V;
+    return track_type == TrackAssetType::STATION_H || track_type == TrackAssetType::STATION_V;
 }
 
 bool TrackAsset::IsNextTrack(int16_t point) {
@@ -538,59 +538,59 @@ bool TrackAsset::Parse(std::istream &is) {
             std::string direction;
             is >> direction;
             if (direction == "left") {
-                track_type = TUNNEL_LEFT;
+                track_type = TrackAssetType::TUNNEL_LEFT;
             } else if (direction == "right") {
-                track_type = TUNNEL_RIGHT;
+                track_type = TrackAssetType::TUNNEL_RIGHT;
             } else if (direction == "top") {
-                track_type = TUNNEL_TOP;
+                track_type = TrackAssetType::TUNNEL_TOP;
             } else if (direction == "bottom") {
-                track_type = TUNNEL_BOTTOM;
+                track_type = TrackAssetType::TUNNEL_BOTTOM;
             }
         } else if (Compare(word, "bridge")) {
             std::string direction;
             is >> direction;
             if (direction == "horizontal") {
-                track_type = BRIDGE_HORIZONTAL;
+                track_type = TrackAssetType::BRIDGE_HORIZONTAL;
             } else if (direction == "vertical") {
-                track_type = BRIDGE_VERTICAL;
+                track_type = TrackAssetType::BRIDGE_VERTICAL;
             }
         } else if (Compare(word, "depot")) {
             std::string direction;
             is >> direction;
             if (direction == "left") {
-                track_type = DEPOT_LEFT;
+                track_type = TrackAssetType::DEPOT_LEFT;
             } else if (direction == "right") {
-                track_type = DEPOT_RIGHT;
+                track_type = TrackAssetType::DEPOT_RIGHT;
             } else if (direction == "top") {
-                track_type = DEPOT_TOP;
+                track_type = TrackAssetType::DEPOT_TOP;
             } else if (direction == "bottom") {
-                track_type = DEPOT_BOTTOM;
+                track_type = TrackAssetType::DEPOT_BOTTOM;
             }
         } else if (Compare(word, "points")) {
-            track_type = POINTS;
+            track_type = TrackAssetType::POINTS;
         } else if (Compare(word, "switch")) {
-            track_type = SWITCH;
+            track_type = TrackAssetType::SWITCH;
         } else if (Compare(word, "crosstrack")) {
-            track_type = CROSSTRACK;
+            track_type = TrackAssetType::CROSSTRACK;
         } else if (Compare(word, "levelcrossing")) {
             std::string crossing_type;
             is >> crossing_type;
             if (crossing_type == "path-x-h") {
-                track_type = PATH_X_H;
+                track_type = TrackAssetType::PATH_X_H;
             } else if (crossing_type == "path-x-v") {
-                track_type = PATH_X_V;
+                track_type = TrackAssetType::PATH_X_V;
             } else if (crossing_type == "road-x-h") {
-                track_type = ROAD_X_H;
+                track_type = TrackAssetType::ROAD_X_H;
             } else if (crossing_type == "road-x-v") {
-                track_type = ROAD_X_V;
+                track_type = TrackAssetType::ROAD_X_V;
             }
         } else if (Compare(word, "station")) {
             std::string station_type;
             is >> station_type;
             if (station_type == "station-h") {
-                track_type = STATION_H;
+                track_type = TrackAssetType::STATION_H;
             } else if (station_type == "station-v") {
-                track_type = STATION_V;
+                track_type = TrackAssetType::STATION_V;
             }
         }
 
