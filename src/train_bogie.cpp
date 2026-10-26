@@ -339,6 +339,132 @@ void TrainBogie::Despawn() {
     }
 }
 
+void TrainBogie::ReverseDirection(Train* train) {
+    TrackAsset* track_asset = dynamic_cast<TrackAsset*>(track->asset);
+    if (track_asset->IsNextTrack(point)) {
+        if (UpdateTrack()) {
+            direction = direction == 0;
+        } else {
+            direction = direction == 0;
+        }
+    } else {
+        direction = direction == 0;
+    }
+
+    switch (tunnel_state) {
+    case 0:
+        if (train->tunnel_state == 1 && track->track_type == TrackType::TUNNEL) {
+            tunnel_state = 1;
+        }
+        break;
+    case 1:
+    case 2:
+        tunnel_state = 4;
+        break;
+    case 4:
+    case 5:
+        tunnel_state = 1;
+        break;
+    }
+
+    if (tunnel_state == 4) {
+        switch(track_asset->track_type) {
+        case TUNNEL_LEFT:
+            if (x > -1) {
+                tunnel_state = 0;
+            }
+            break;
+        case TUNNEL_RIGHT:
+            if (x < WORLD.screen_width) {
+                tunnel_state = 0;
+            }
+            break;
+        case TUNNEL_TOP:
+            if (y > -1) {
+                tunnel_state = 0;
+            }
+            break;
+        case TUNNEL_BOTTOM:
+            if (y <= WORLD.screen_height) {
+                tunnel_state = 0;
+            }
+            break;
+        default:
+            break;
+        }
+
+        if (tunnel_state == 0) {
+            if (track->track_type == TrackType::TUNNEL) {
+                UpdatePoint(x, y);
+            }
+        } else {
+            switch (track_asset->track_type) {
+            case TUNNEL_LEFT:
+                point = track_asset->num_points - 1;
+                break;
+            case TUNNEL_RIGHT:
+                point = 1;
+                break;
+            case TUNNEL_TOP:
+                point = 1;
+                break;
+            case TUNNEL_BOTTOM:
+                point = track_asset->num_points - 1;
+                break;
+            default:
+                break;
+            }
+        }
+    }
+
+    switch (depot_state) {
+    case 0:
+        if (track->track_type != TrackType::DEPOT) {
+            return;
+        }
+
+        if (train->depot_state != 4 && train->depot_state != 5) {
+            if (train->depot_state != 0) {
+                return;
+            }
+            int res_id = track->asset ? track->asset->id : -1;
+            switch(res_id) {
+            case 0xc54:
+              if (this->direction == 0) {
+                this->depot_state = 1;
+                return;
+              }
+              return;
+            case 0xc56:
+            case 0xc5a:
+              if (this->direction == 1) {
+                this->depot_state = 1;
+                return;
+              }
+              return;
+            case 0xc58:
+              if (this->direction != 0) {
+                return;
+              }
+            default:
+                return;
+            }
+        }
+
+        this->depot_state = 1;
+        break;
+    case 1:
+      this->depot_state = 4;
+      break;
+    case 4:
+    case 5:
+        this->depot_state = 1;
+        break;
+    default:
+        break;
+    }
+}
+
 bool TrainBogie::MoveFront(Train* train) {
     Track* old_track = track;
 
@@ -686,132 +812,6 @@ bool TrainBogie::MoveFront(Train* train) {
     return moved;
 }
 
-void TrainBogie::ReverseDirection(Train* train) {
-    TrackAsset* track_asset = dynamic_cast<TrackAsset*>(track->asset);
-    if (track_asset->IsNextTrack(point)) {
-        if (UpdateTrack()) {
-            direction = direction == 0;
-        } else {
-            direction = direction == 0;
-        }
-    } else {
-        direction = direction == 0;
-    }
-
-    switch (tunnel_state) {
-    case 0:
-        if (train->tunnel_state == 1 && track->track_type == TrackType::TUNNEL) {
-            tunnel_state = 1;
-        }
-        break;
-    case 1:
-    case 2:
-        tunnel_state = 4;
-        break;
-    case 4:
-    case 5:
-        tunnel_state = 1;
-        break;
-    }
-
-    if (tunnel_state == 4) {
-        switch(track_asset->track_type) {
-        case TUNNEL_LEFT:
-            if (x > -1) {
-                tunnel_state = 0;
-            }
-            break;
-        case TUNNEL_RIGHT:
-            if (x < WORLD.screen_width) {
-                tunnel_state = 0;
-            }
-            break;
-        case TUNNEL_TOP:
-            if (y > -1) {
-                tunnel_state = 0;
-            }
-            break;
-        case TUNNEL_BOTTOM:
-            if (y <= WORLD.screen_height) {
-                tunnel_state = 0;
-            }
-            break;
-        default:
-            break;
-        }
-
-        if (tunnel_state == 0) {
-            if (track->track_type == TrackType::TUNNEL) {
-                UpdatePoint(x, y);
-            }
-        } else {
-            switch (track_asset->track_type) {
-            case TUNNEL_LEFT:
-                point = track_asset->num_points - 1;
-                break;
-            case TUNNEL_RIGHT:
-                point = 1;
-                break;
-            case TUNNEL_TOP:
-                point = 1;
-                break;
-            case TUNNEL_BOTTOM:
-                point = track_asset->num_points - 1;
-                break;
-            default:
-                break;
-            }
-        }
-    }
-
-    switch (depot_state) {
-    case 0:
-        if (track->track_type != TrackType::DEPOT) {
-            return;
-        }
-
-        if (train->depot_state != 4 && train->depot_state != 5) {
-            if (train->depot_state != 0) {
-                return;
-            }
-            int res_id = track->asset ? track->asset->id : -1;
-            switch(res_id) {
-            case 0xc54:
-              if (this->direction == 0) {
-                this->depot_state = 1;
-                return;
-              }
-              return;
-            case 0xc56:
-            case 0xc5a:
-              if (this->direction == 1) {
-                this->depot_state = 1;
-                return;
-              }
-              return;
-            case 0xc58:
-              if (this->direction != 0) {
-                return;
-              }
-            default:
-                return;
-            }
-        }
-
-        this->depot_state = 1;
-        break;
-    case 1:
-      this->depot_state = 4;
-      break;
-    case 4:
-    case 5:
-        this->depot_state = 1;
-        break;
-    default:
-        break;
-    }
-}
-
 // TODO needs checking
 bool TrainBogie::Move(Train* train, TrainCar* train_segment) {
     if (!track) {
@@ -978,19 +978,55 @@ bool TrainBogie::Move(Train* train, TrainCar* train_segment) {
         return true;
     }
 
-    if (tunnel_state != 1 && depot_state != 1) {
-        if (tunnel_state != 4) {
-            if (depot_state != 4) {
-                if (depot_state != 5) {
-                    return true;
-                }
-                ExitDepot();
-                return true;
-            }
-            ExitDepot();
-            return true;
+    if (tunnel_state == 1 || depot_state == 1) {
+        switch (dynamic_cast<TrackAsset*>(track->asset)->track_type) {
+        case TUNNEL_LEFT:
+        case DEPOT_LEFT:
+            x--;
+            break;
+        case TUNNEL_RIGHT:
+        case DEPOT_RIGHT:
+            x++;
+            break;
+        case TUNNEL_TOP:
+        case DEPOT_TOP:
+            y--;
+            break;
+        case TUNNEL_BOTTOM:
+        case DEPOT_BOTTOM:
+            y++;
+            break;
+        default:
+            break;
         }
 
+        switch (dynamic_cast<TrackAsset*>(track->asset)->track_type) {
+        case TUNNEL_LEFT:
+            if (x <= 0) {
+                tunnel_state = 2;
+            }
+            break;
+        case TUNNEL_RIGHT:
+            if (x > WORLD.screen_width) {
+                tunnel_state = 2;
+            }
+            break;
+        case TUNNEL_TOP:
+            if (y <= 0) {
+                tunnel_state = 2;
+            }
+            break;
+        case TUNNEL_BOTTOM:
+            if (y >= WORLD.screen_height) {
+                tunnel_state = 2;
+            }
+            break;
+        default:
+            break;
+        }
+
+        return true;
+    } else if (tunnel_state == 4) {
         switch (dynamic_cast<TrackAsset*>(track->asset)->track_type) {
         case TUNNEL_LEFT:
             x++;
@@ -1033,53 +1069,11 @@ bool TrainBogie::Move(Train* train, TrainCar* train_segment) {
             break;
         }
         return true;
+    } else if (depot_state == 4 || depot_state == 5) {
+        ExitDepot();
+        return true;
     }
 
-    switch (dynamic_cast<TrackAsset*>(track->asset)->track_type) {
-    case TUNNEL_LEFT:
-    case DEPOT_LEFT:
-        x--;
-        break;
-    case TUNNEL_RIGHT:
-    case DEPOT_RIGHT:
-        x++;
-        break;
-    case TUNNEL_TOP:
-    case DEPOT_TOP:
-        y--;
-        break;
-    case TUNNEL_BOTTOM:
-    case DEPOT_BOTTOM:
-        y++;
-        break;
-    default:
-        break;
-    }
-
-    switch (dynamic_cast<TrackAsset*>(track->asset)->track_type) {
-    case TUNNEL_LEFT:
-        if (x <= 0) {
-            tunnel_state = 2;
-        }
-        break;
-    case TUNNEL_RIGHT:
-        if (x > WORLD.screen_width) {
-            tunnel_state = 2;
-        }
-        break;
-    case TUNNEL_TOP:
-        if (y <= 0) {
-            tunnel_state = 2;
-        }
-        break;
-    case TUNNEL_BOTTOM:
-        if (y >= WORLD.screen_height) {
-            tunnel_state = 2;
-        }
-        break;
-    default:
-        break;
-    }
     return true;
 }
 
