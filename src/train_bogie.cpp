@@ -270,7 +270,7 @@ bool TrainBogie::UpdatePoint(int32_t x, int32_t y) {
                 int32_t i = 0;
                 while (y - track->tile.y*16 != track_asset->points[i*2+1]) {
                     i++;
-                    if (i <= track_asset->num_points) {
+                    if (i >= track_asset->num_points) {
                         return false;
                     }
                 }
@@ -284,7 +284,7 @@ bool TrainBogie::UpdatePoint(int32_t x, int32_t y) {
             int32_t i = 0;
             while (x - track->tile.x*16 != track_asset->points[i*2]) {
                 i++;
-                if (i <= track_asset->num_points) {
+                if (i >= track_asset->num_points) {
                     return false;
                 }
             }
