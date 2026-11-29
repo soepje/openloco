@@ -59,13 +59,13 @@ Train* TrainManager::AddTrain(Depot* depot, SavegameTrain* savegame_train) {
                     train->cars[0]->SetName(name);
                     train->SetVisible(false);
                     // TODO fix cars
-                    // for (size_t j = 0; j < 3; j++) {
-                    //     if (savegame_train->resource_ids[j+1]) {
-                    //         TrainCarType train_car_type = TrainCar::GetTrainCarType(savegame_train->resource_ids[j+1]);
-                    //         train->AddCar(savegame_train->resource_ids[j+1], train_car_type, false);
-                    //         train->SetVisible(false);
-                    //     }
-                    // }
+                    for (size_t j = 0; j < 3; j++) {
+                        if (savegame_train->resource_ids[j+1]) {
+                            TrainCarType train_car_type = TrainCar::GetTrainCarType(savegame_train->resource_ids[j+1]);
+                            train->AddCar(savegame_train->resource_ids[j+1], train_car_type, false);
+                            train->SetVisible(false);
+                        }
+                    }
                 }
             }
 

@@ -20,7 +20,7 @@ enum class TrainCarType {
 // Size: 0x450
 class TrainCar : public ImageEntity {
 public:
-    uint8_t field_88[0x39c]; // 88
+    //uint8_t field_88[0x39c]; // 88
     bool field_424; // 424
     uint32_t resource_id; // 428
     TrainCarType train_car_type; // 42c

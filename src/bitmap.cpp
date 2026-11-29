@@ -34,15 +34,15 @@ void Bitmap::Load(const std::string& name, uint32_t unknown, int32_t width_, int
 
     // The train car textures are too large, but outside 8192 is not used
     if (surface->w > 8192) {
-        auto* cropped_surface = SDL_CreateSurface(8192, surface->h, surface->format);
+        auto* cropped_surface = SDL_CreateSurface(8192, surface->h, SDL_PIXELFORMAT_RGBA32);
         SDL_BlitSurface(surface, NULL, cropped_surface, NULL);
-        delete surface;
+        SDL_DestroySurface(surface);
         surface = cropped_surface;
     }
 
     texture = SDL_CreateTextureFromSurface(renderer, surface);
 
-    delete surface;
+    SDL_DestroySurface(surface);
     delete data;
 }
 

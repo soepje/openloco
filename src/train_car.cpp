@@ -165,8 +165,7 @@ void TrainCar::UpdateDepot(Train* train) {
             if (depot_state == 5) {
                 UpdateDepotExitVisibility(train);
                 return;
-            }
-            if (depot_state == 4 && bogie_front->depot_state == 0 && bogie_back->depot_state == 1) {
+            } else if (depot_state == 4 && bogie_front->depot_state == 0 && bogie_back->depot_state == 0) {
                 depot_state = 0;
             }
         }

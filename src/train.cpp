@@ -465,9 +465,9 @@ void Train::ExitDepot(Depot* depot, bool keep_orientation) {
     depot_state = 5;
     SetVisible(true);
     for (size_t i = 0; i <= last_car; i++) {
-        cars[last_car]->depot_state = 5;
-        cars[last_car]->bogie_front->depot_state = 5;
-        cars[last_car]->bogie_back->depot_state = 5;
+        cars[i]->depot_state = 5;
+        cars[i]->bogie_front->depot_state = 5;
+        cars[i]->bogie_back->depot_state = 5;
     }
     SetState(TrainState::DRIVE);
     SetVisible(true);
