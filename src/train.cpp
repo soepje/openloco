@@ -111,7 +111,7 @@ void Train::Update() {
     int local_c = 0;
 
     if (!(train_state == TrainState::STOPPED || train_state == TrainState::CRASHED ||
-        tunnel_state == 2 || tunnel_state == 3 || depot_state == 2 || speed == 0 || station_timer > 0 ||
+        tunnel_state == 2 || tunnel_state == 3 || depot_state == 2 || speed == 0 || station_timer > 1 ||
         (train_state != TrainState::DRIVE && train_state != TrainState::WAITING))) {
 
         bool go = false;
